@@ -26,7 +26,9 @@ const RecapCard = forwardRef<HTMLDivElement, RecapCardProps>(function RecapCard(
     .slice(0, 3);
   const pools = data.pools.slice(0, 3);
   const up = data.solChange24h >= 0;
-  const topPool = pools[0] ?? null;
+  // KPI is pure new-pool volume: a trending top-up never counts, even
+  // when its volume is larger than every new pool's.
+  const topPool = pools.find((p) => p.poolSource !== 'trending') ?? null;
   const dateLabel = new Date(`${data.date}T12:00:00`).toLocaleDateString('en-US', {
     weekday: 'long',
     month: 'long',
@@ -204,6 +206,22 @@ const RecapCard = forwardRef<HTMLDivElement, RecapCardProps>(function RecapCard(
               >
                 {p.dex}
               </span>
+              {p.poolSource && (
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    color: p.poolSource === 'new' ? '#14f195' : '#19a3e0',
+                    background:
+                      p.poolSource === 'new' ? 'rgba(20,241,149,0.12)' : 'rgba(25,163,224,0.12)',
+                    borderRadius: 999,
+                    padding: '2px 8px',
+                    marginLeft: 6,
+                  }}
+                >
+                  {p.poolSource === 'new' ? 'NEW' : 'TRENDING'}
+                </span>
+              )}
             </div>
             <div style={{ fontSize: 13, color: '#9aa0aa' }}>
               Vol {formatUsd(p.volume24h)} · Liq {p.liquidityUsd > 0 ? formatUsd(p.liquidityUsd) : '—'}

@@ -32,6 +32,17 @@ export default function NewPools({ pools }: NewPoolsProps) {
                   <span className="shrink-0 rounded-full bg-[#23262d] px-2 py-0.5 text-[11px] text-[#c9ced6]">
                     {p.dex}
                   </span>
+                  {p.poolSource && (
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                        p.poolSource === 'new'
+                          ? 'bg-[#14f195]/15 text-[#14f195]'
+                          : 'bg-[#19a3e0]/15 text-[#19a3e0]'
+                      }`}
+                    >
+                      {p.poolSource === 'new' ? 'NEW' : 'TRENDING'}
+                    </span>
+                  )}
                 </div>
                 <span className={`shrink-0 text-sm font-bold ${up ? 'text-[#14f195]' : 'text-[#ff5c5c]'}`}>
                   {up ? '▲' : '▼'} {formatPct(p.change24h)}
@@ -50,7 +61,8 @@ export default function NewPools({ pools }: NewPoolsProps) {
       </div>
       <p className="mt-2 text-[11px] text-[#8b909a]">
         Source: CoinGecko onchain — newest Solana pools passing a minimum-activity bar
-        (24h volume ≥ $10,000 or liquidity ≥ $50,000), topped up with trending pools.
+        (24h volume ≥ $10,000 or liquidity ≥ $50,000), topped up with trending pools,
+        labelled TRENDING. The TOP NEW-POOL VOL figure only counts pools labelled NEW.
       </p>
     </section>
   );

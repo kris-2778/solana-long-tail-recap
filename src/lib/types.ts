@@ -21,6 +21,13 @@ export interface Pool {
   txns24h: number;
   createdAt?: string; // ISO date, when known
   url?: string;
+  /**
+   * Where this pool came from: fresh from new_pools, or topped up from
+   * trending_pools. Live data always sets it; mock/sample days leave it
+   * unset (rendered with no badge). Never show a trending top-up as a
+   * new pool — the KPI and headline only count poolSource === 'new'.
+   */
+  poolSource?: 'new' | 'trending';
 }
 
 export interface RecapData {
