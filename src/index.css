@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: #0b0d10;
+  color: #e8eaed;
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+::selection {
+  background: #14f195;
+  color: #0b0d10;
+}
