@@ -77,11 +77,14 @@ The public CoinGecko API is rate-limited, so the app never hammers it:
 Pre-generated posters live in `public/samples/` (also served on the demo
 site under `/samples/`):
 
-- `solana-recap-2026-12-07-wide.png` — live data pulled 2026-12-07 via
-  the Pro API (SOL $61.21, +3.2% 24h; RAY top mover +13.8%), wide 760px.
-- `solana-recap-2026-12-07-square.png` — same live day, square 640px.
-- `solana-recap-2026-12-06-wide.png` — labelled DEMO SAMPLE (bull day),
-  wide 760px.
+![Live recap, 2026-12-07, wide](public/samples/solana-recap-2026-12-07-wide.png)
+*Live data pulled 2026-12-07 via the Pro API (SOL $62.07, +5.9% 24h; RAY top mover +14.5%; 龙井 / SOL tops new-pool volume at $51.5K), wide 760px.*
+
+![Live recap, 2026-12-07, square](public/samples/solana-recap-2026-12-07-square.png)
+*Same live day, square 640px.*
+
+![Bull demo day, 2026-12-06, wide](public/samples/solana-recap-2026-12-06-wide.png)
+*Labelled DEMO SAMPLE (bull day), wide 760px.*
 
 Regenerate them with the render tooling in the project workspace
 (`superteam-long-tail/tools/render-samples/` — local dev tooling, not
