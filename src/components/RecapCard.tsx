@@ -181,6 +181,11 @@ const RecapCard = forwardRef<HTMLDivElement, RecapCardProps>(function RecapCard(
         <div style={{ fontSize: 12, color: '#8b909a', letterSpacing: '0.18em', marginBottom: 8 }}>
           NOTABLE NEW POOLS
         </div>
+        {pools.length === 0 && (
+          <div style={{ fontSize: 13, color: '#9aa0aa', padding: '9px 0', borderTop: '1px solid #1c1f26' }}>
+            Onchain pools need a CoinGecko API key — prices &amp; movers above are live.
+          </div>
+        )}
         {pools.map((p) => (
           <div
             key={p.name + p.dex}

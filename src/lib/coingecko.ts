@@ -177,7 +177,12 @@ export async function fetchLiveRecap(): Promise<RecapData> {
     // volume_usd.h24, reserve_in_usd, dex relationship). Non-fatal if it
     // ever 401s — trending pools is the fallback below.
     getJson<OnchainList>(`${ONCHAIN_BASE}/networks/solana/new_pools?page=1`).catch(() => null),
-    getJson<OnchainList>(`${ONCHAIN_BASE}/networks/solana/trending_pools?include=base_token,dex&page=1`),
+    // Trending pools is non-fatal too: onchain endpoints 401 without a key
+    // (verified 2026-12-10 on the public API), and the public Pages build
+    // ships keyless on purpose. Without this catch, Promise.all rejects
+    // and the whole live recap falls back to sample data even though the
+    // markets + SOL price endpoints work keyless.
+    getJson<OnchainList>(`${ONCHAIN_BASE}/networks/solana/trending_pools?include=base_token,dex&page=1`).catch(() => null),
   ]);
 
   const movers: Mover[] = markets
@@ -227,7 +232,7 @@ export async function fetchLiveRecap(): Promise<RecapData> {
     .map((p) => toPool(p, 'new'))
     .filter(notable)
     .sort((a, b) => b.volume24h - a.volume24h);
-  const trendingSorted = trending.data
+  const trendingSorted = (trending?.data ?? [])
     .map((p) => toPool(p, 'trending'))
     .sort((a, b) => b.volume24h - a.volume24h);
   const seen = new Set<string>();

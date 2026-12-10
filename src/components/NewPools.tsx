@@ -22,6 +22,13 @@ export default function NewPools({ pools }: NewPoolsProps) {
         NOTABLE NEW POOLS · SOLANA DEX
       </h2>
       <div className="mt-2">
+        {pools.length === 0 && (
+          <p className="border-t border-[#1c1f26] py-3 text-xs text-[#9aa0aa]">
+            Onchain pool data needs a CoinGecko API key (the public demo ships
+            keyless) — SOL price and movers above are live. Add a key locally
+            to enable new/trending pools.
+          </p>
+        )}
         {pools.map((p) => {
           const up = p.change24h >= 0;
           return (
