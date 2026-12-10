@@ -37,10 +37,16 @@ by market cap and would swamp it with ~0% changes).
 **Two API modes.** With a Pro Analyst key in `VITE_COINGECKO_API_KEY`
 (the key starts with `CG-`), the app calls the Pro API
 `https://pro-api.coingecko.com/api/v3` with the `x-cg-pro-api-key`
-header (500 RPM). Without a key it calls the public demo API
-`https://api.coingecko.com/api/v3` (10–30 calls/min) — the 12-minute
-cache and the labelled demo fallback keep the page usable either way.
-The footer of the page always shows which mode is active.
+header (500 RPM) and all four endpoints above return live data.
+Without a key it calls the public demo API
+`https://api.coingecko.com/api/v3` (10–30 calls/min): SOL price and
+the movers list are live, but the two onchain pool endpoints return
+401 without a key (verified 2026-12-10), so the pool section shows
+an honest "needs an API key" note instead of data — it never sinks
+the rest of the recap, and the sample posters below show the full
+pool section as generated with a key. The 12-minute cache and the
+labelled demo fallback keep the page usable either way, and the
+footer of the page always shows which mode is active.
 
 **New-pool quality bar.** The freshest pools are minutes old and mostly
 micro (when checked live on 2026-12-07, six pools passed a $1,000 bar and
