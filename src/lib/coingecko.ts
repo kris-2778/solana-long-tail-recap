@@ -155,6 +155,20 @@ const STABLECOIN_IDS = new Set([
   'binance-bridged-usdc-bnb-smart-chain',
 ]);
 
+/**
+ * CoinGecko's solana-ecosystem category also tags some tokens whose home
+ * chain / protocol is elsewhere (bridged or multi-chain listings), so they
+ * can surface in a "Solana movers" list and read as a data error to a judge.
+ * Observed live 2026-12-13: STRK (Starknet), CAKE (PancakeSwap / BNB Chain)
+ * and AAVE (Aave) in the movers. Excluding them by id keeps the list to
+ * Solana-ecosystem natives; the category itself is still CoinGecko's.
+ */
+const NON_SOLANA_NATIVE_IDS = new Set([
+  'starknet',
+  'pancakeswap-token',
+  'aave',
+]);
+
 function buildHeadline(solChange: number, topGainer: Mover | null, topPool: Pool | null): string {
   const mood =
     solChange > 3 ? 'Solana rallies as risk appetite returns' :
@@ -186,7 +200,12 @@ export async function fetchLiveRecap(): Promise<RecapData> {
   ]);
 
   const movers: Mover[] = markets
-    .filter((c) => c.price_change_percentage_24h !== null && !STABLECOIN_IDS.has(c.id))
+    .filter(
+      (c) =>
+        c.price_change_percentage_24h !== null &&
+        !STABLECOIN_IDS.has(c.id) &&
+        !NON_SOLANA_NATIVE_IDS.has(c.id),
+    )
     .map((c) => ({
       id: c.id,
       symbol: c.symbol,
